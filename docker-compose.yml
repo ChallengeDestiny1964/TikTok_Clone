@@ -1,0 +1,101 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: shortzz_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: shortzz_db
+      MYSQL_USER: shortzz_user
+      MYSQL_PASSWORD: shortzz_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./shortzz_database.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./docker/mysql-init:/docker-entrypoint-initdb.d
+    networks:
+      - shortzz_network
+    command: --default-authentication-plugin=mysql_native_password --max_allowed_packet=100M
+
+  # phpMyAdmin
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: shortzz_phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 100M
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+    networks:
+      - shortzz_network
+
+  # Laravel Application
+  laravel:
+    build:
+      context: ./shortzz_backend
+      dockerfile: Dockerfile
+    container_name: shortzz_laravel
+    restart: unless-stopped
+    working_dir: /var/www/html
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - DB_CONNECTION=mysql
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=shortzz_db
+      - DB_USERNAME=shortzz_user
+      - DB_PASSWORD=shortzz_password
+    volumes:
+      - ./shortzz_backend:/var/www/html
+      - ./shortzz_backend/storage:/var/www/html/storage
+      - ./shortzz_backend/public/uploads:/var/www/html/public/uploads
+      - ./shortzz_backend/googleCredentials.json:/var/www/html/googleCredentials.json
+    ports:
+      - "8000:80"
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - shortzz_network
+
+  # Redis Cache
+  redis:
+    image: redis:alpine
+    container_name: shortzz_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - shortzz_network
+
+  # Mailhog for email testing (optional)
+  mailhog:
+    image: mailhog/mailhog
+    container_name: shortzz_mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"  # SMTP port
+      - "8025:8025"  # Web UI
+    networks:
+      - shortzz_network
+
+networks:
+  shortzz_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
