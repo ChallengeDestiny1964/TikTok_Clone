@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "287168597835",
+    "project_id": "shortzz-new",
+    "storage_bucket": "shortzz-new.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:287168597835:android:011bd08df5f78e82ea864e",
+        "android_client_info": {
+          "package_name": "com.retrytech.shortzz.apps"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "287168597835-0tat8op13jne7q8f7ng1rv0ricpbefep.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAb0AAC0VZqO4yvyQMTGNG5668Fktl3c8hk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "287168597835-0tat8op13jne7q8f7ng1rv0ricpbefep.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "287168597835-afnu1vijppfuq887rbr9poi278dvngut.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.retrytech.bubbly"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
